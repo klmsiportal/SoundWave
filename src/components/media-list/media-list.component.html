@@ -1,0 +1,54 @@
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+    @for (item of items(); track item.id) {
+      <div class="bg-gray-800 rounded-lg p-4 group relative transition-all duration-300 hover:bg-gray-700" (click)="activeMenu.set(null)">
+        <div class="relative">
+          <img [src]="item.coverUrl" alt="Cover Art" class="w-full h-auto rounded-md aspect-square object-cover shadow-lg">
+          <button
+            (click)="play(item)"
+            class="absolute bottom-2 right-2 bg-teal-500 rounded-full w-12 h-12 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bottom-4 transform transition-all duration-300 hover:scale-110 shadow-xl">
+            @if (currentTrack()?.id === item.id && isPlaying()) {
+              <i class="fa-solid fa-pause text-xl text-black"></i>
+            } @else {
+              <i class="fa-solid fa-play text-xl text-black"></i>
+            }
+          </button>
+        </div>
+        <h3 class="text-white font-semibold mt-3 truncate">{{ item.title }}</h3>
+        <div class="flex justify-between items-center">
+            <p class="text-gray-400 text-sm truncate">{{ item.artist }}</p>
+            <div class="relative">
+                 <button (click)="toggleMenu(item.id, $event)" class="text-gray-500 hover:text-white">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                @if (activeMenu() === item.id) {
+                    <div class="absolute bottom-8 right-0 bg-gray-900 rounded-md shadow-lg w-48 z-20 py-1 border border-gray-700">
+                        <button (click)="startRadio(item, $event)" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 flex items-center space-x-3">
+                            <i class="fa-solid fa-radio w-4"></i>
+                            <span>Start Artist Radio</span>
+                        </button>
+                        <button (click)="toggleDownload(item, $event)" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 flex items-center space-x-3">
+                            @if(downloadService.isDownloaded(item.id)) {
+                                <i class="fa-solid fa-check-circle text-teal-400 w-4"></i>
+                                <span>Downloaded</span>
+                            } @else {
+                                <i class="fa-solid fa-download w-4"></i>
+                                <span>Download</span>
+                            }
+                        </button>
+                         <div class="border-t border-gray-700 my-1"></div>
+                         <div class="px-4 pt-2 pb-1 text-xs text-gray-500">Share</div>
+                         <div class="flex justify-around items-center px-2 py-1">
+                             <button (click)="share('twitter', item, $event)" class="text-gray-400 hover:text-sky-400 text-xl"><i class="fa-brands fa-twitter"></i></button>
+                             <button (click)="share('facebook', item, $event)" class="text-gray-400 hover:text-blue-500 text-xl"><i class="fa-brands fa-facebook"></i></button>
+                         </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <span class="absolute top-2 left-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded-full">
+            <i class="fa-solid {{ item.type === 'Audio' ? 'fa-music' : 'fa-video' }} mr-1"></i>
+            {{ item.type }}
+        </span>
+      </div>
+    }
+  </div>

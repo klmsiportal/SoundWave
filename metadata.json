@@ -1,0 +1,7 @@
+{
+  "name": "SoundWave",
+  "description": "A modern platform to upload, share, and discover new music and videos. Inspired by leading streaming services, SoundWave offers a seamless listening and viewing experience for your favorite content.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,47 @@
+@if(currentTrack(); as track) {
+<div 
+  class="fixed inset-0 bg-cover bg-center z-40"
+  [style.backgroundImage]="'url(' + track.coverUrl + ')'">
+  <div class="absolute inset-0 bg-black bg-opacity-80 backdrop-blur-xl flex flex-col p-8 text-white">
+    <header class="flex justify-between items-start mb-6">
+        <div class="flex items-center space-x-4">
+            <img [src]="track.coverUrl" alt="Cover" class="w-20 h-20 rounded-md shadow-lg">
+            <div>
+                <h2 class="text-3xl font-bold">{{ track.title }}</h2>
+                <p class="text-xl text-gray-300">{{ track.artist }}</p>
+            </div>
+        </div>
+        <button (click)="close()" class="text-gray-400 hover:text-white transition-opacity duration-300">
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto text-center lyrics-container">
+        @if (isLoading()) {
+            <div class="flex flex-col items-center justify-center h-full">
+                <i class="fa-solid fa-spinner fa-spin text-5xl text-teal-400"></i>
+                <p class="mt-4 text-lg text-gray-300">Loading lyrics...</p>
+            </div>
+        } @else if(error()) {
+            <div class="flex flex-col items-center justify-center h-full">
+                <i class="fa-solid fa-circle-exclamation text-5xl text-red-400"></i>
+                <p class="mt-4 text-lg text-gray-300">{{ error() }}</p>
+            </div>
+        } @else if(lines().length > 0) {
+            <div class="py-24">
+                @for(line of lines(); track $index) {
+                    <p #lyricLine [class]="'transition-all duration-300 py-2 text-3xl font-medium ' + ($index === currentLineIndex() ? 'text-white scale-105' : 'text-gray-500')">
+                        {{ line }}
+                    </p>
+                }
+            </div>
+        } @else {
+             <div class="flex flex-col items-center justify-center h-full">
+                <i class="fa-solid fa-comment-slash text-5xl text-gray-600"></i>
+                <p class="mt-4 text-lg text-gray-400">No lyrics available for this track.</p>
+            </div>
+        }
+    </main>
+  </div>
+</div>
+}

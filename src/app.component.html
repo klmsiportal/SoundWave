@@ -1,0 +1,42 @@
+@if (currentUser()) {
+  <div class="h-screen flex flex-col bg-black text-white">
+    <div class="flex flex-1 overflow-hidden">
+      
+      <app-sidebar [activePage]="activePage()" (pageChange)="handlePageChange($event)"></app-sidebar>
+
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <app-header></app-header>
+        
+        <main class="flex-1 overflow-y-auto p-6 bg-gradient-to-b from-gray-900 via-gray-900 to-black">
+          @switch (activePage()) {
+            @case ('home') {
+              <app-home></app-home>
+            }
+            @case ('search') {
+              <app-search></app-search>
+            }
+            @case ('library') {
+              <app-library></app-library>
+            }
+            @case ('downloads') {
+              <app-downloads></app-downloads>
+            }
+          }
+        </main>
+      </div>
+    </div>
+    
+    <app-media-player></app-media-player>
+  </div>
+
+  @if (activeModal() === 'upload') {
+    <app-upload></app-upload>
+  }
+
+  @if(activeModal() === 'recognition') {
+    <app-recognition></app-recognition>
+  }
+
+} @else {
+  <app-login (loginSuccess)="firebaseService.login('demo@user.com')"></app-login>
+}

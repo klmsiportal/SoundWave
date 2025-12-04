@@ -1,0 +1,12 @@
+<div>
+  <h2 class="text-3xl font-bold text-white mb-6">Your Downloads</h2>
+  @if (downloadedItems().length > 0) {
+    <app-media-list [items]="downloadedItems()"></app-media-list>
+  } @else {
+    <div class="flex flex-col items-center justify-center text-center text-gray-500 bg-gray-800 rounded-lg p-12">
+        <i class="fa-solid fa-cloud-arrow-down text-6xl mb-4"></i>
+        <h3 class="text-2xl font-semibold text-white">No Downloads Yet</h3>
+        <p class="mt-2 max-w-sm">Click the download icon on any track to save it for offline listening.</p>
+    </div>
+  }
+</div>

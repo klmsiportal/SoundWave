@@ -1,0 +1,53 @@
+
+<div class="flex items-center justify-center min-h-screen bg-gray-900 text-white">
+  <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-md">
+    <div class="text-center mb-8">
+        <i class="fa-solid fa-headphones-simple text-5xl text-teal-400"></i>
+        <h2 class="text-3xl font-bold mt-4">Welcome to SoundWave</h2>
+        <p class="text-gray-400">Log in or sign up to continue</p>
+    </div>
+    <form (submit)="$event.preventDefault()">
+      <div class="mb-4">
+        <label for="email" class="block text-gray-300 mb-2">Email</label>
+        <input 
+            type="email" 
+            id="email"
+            [value]="email()"
+            (input)="onEmailInput($event)"
+            placeholder="you@example.com" 
+            class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+        >
+      </div>
+      <div class="mb-6">
+        <label for="password" class="block text-gray-300 mb-2">Password</label>
+        <input 
+            type="password" 
+            id="password"
+            [value]="password()"
+            (input)="onPasswordInput($event)"
+            placeholder="••••••••" 
+            class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+        >
+      </div>
+      @if (error()) {
+        <div class="bg-red-500 bg-opacity-20 text-red-300 p-3 rounded-md mb-4 text-center">
+            {{ error() }}
+        </div>
+      }
+      <div class="flex flex-col space-y-4">
+        <button 
+            (click)="handleLogin()"
+            class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 rounded-md transition-colors duration-300"
+        >
+            Log In
+        </button>
+        <button 
+            (click)="handleSignup()"
+            class="w-full bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 rounded-md transition-colors duration-300"
+        >
+            Sign Up
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

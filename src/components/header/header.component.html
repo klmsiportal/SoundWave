@@ -1,0 +1,24 @@
+<header class="bg-black bg-opacity-30 text-white p-4 flex justify-between items-center sticky top-0 z-10">
+  <div class="flex items-center space-x-4">
+    <!-- Search could go here in the future -->
+  </div>
+  <nav>
+    @if (currentUser(); as user) {
+      <div class="flex items-center space-x-4">
+        <button (click)="openUploadModal()" class="bg-white hover:bg-gray-200 text-black font-bold py-2 px-4 rounded-full transition-colors duration-300 flex items-center space-x-2">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Upload</span>
+        </button>
+        <div class="flex items-center space-x-3 bg-gray-800 hover:bg-gray-700 rounded-full p-1 pr-3 cursor-pointer">
+            <img class="w-8 h-8 rounded-full" src="https://i.pravatar.cc/40?u={{user.uid}}" alt="User Avatar">
+            <span class="font-medium">{{ user.displayName }}</span>
+        </div>
+        <button (click)="logout()" class="text-gray-400 hover:text-white transition-colors duration-300">
+          <i class="fa-solid fa-right-from-bracket text-lg"></i>
+        </button>
+      </div>
+    } @else {
+      <!-- This part is now handled by the main app component logic -->
+    }
+  </nav>
+</header>
